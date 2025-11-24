@@ -12,5 +12,7 @@ namespace Happiness.Models.Purchases
         //Relationship
         public int RestaurantId { get; set; }
         public Restaurant.Restaurant? Restaurant { get; set; }
+
+        public ICollection<Purchase>? Purchases { get; set; }
     }
 }

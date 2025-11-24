@@ -16,7 +16,7 @@ namespace Happiness.Models.Orders
         //Relationship
         public Payment? Payment { get; set; }
 
-        public int CostumerId { get; set; }
+        public int CustOmerId { get; set; }
         public Users.Customer? Customer { get; set; }
 
         public int DeliveryManId { get; set; }
@@ -24,5 +24,6 @@ namespace Happiness.Models.Orders
 
         public int RestaurantId { get; set; }
         public Restaurant.Restaurant? Restaurant { get; set; }
+        public ICollection<OrderItem>? OrderItems { get; set; }
     }
 }

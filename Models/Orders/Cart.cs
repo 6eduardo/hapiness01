@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Happiness.Models.Users;
+using System.ComponentModel.DataAnnotations;
 
 namespace Happiness.Models.Orders
 {
@@ -14,5 +15,8 @@ namespace Happiness.Models.Orders
         public int RestaurantId { get; set; }
         public Restaurant.Restaurant? Restaurant { get; set; }
 
+        public int CustomerId { get; set; }
+        public Customer? Customer { get; set; }
     }
+
 }

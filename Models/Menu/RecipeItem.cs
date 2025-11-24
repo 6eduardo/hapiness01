@@ -14,7 +14,7 @@ namespace Happiness.Models.Menu
         public MenuItem? MenuItem { get; set; }
 
         public int ProductId { get; set; }
-        public Products.ProductStock? Product { get; set; }
+        public Products.Product? Product { get; set; }
 
     }
 }

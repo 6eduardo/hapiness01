@@ -1,10 +1,13 @@
-﻿using Happiness.Models.Orders;
+﻿using Happiness.Models.Menu;
+using Happiness.Models.Orders;
 using System.ComponentModel.DataAnnotations;
 
 namespace Happiness.Models.Restaurant
 {
     public class Restaurant
     {
+        [Key]
+        public int RestaurantId { get; set; }
         public string Name { get; set; } = string.Empty;
         public string Email { get; set; } = string.Empty;
         public string Phone { get; set; } = string.Empty;
@@ -16,9 +19,9 @@ namespace Happiness.Models.Restaurant
         public int UserID { get; set; }
         public Users.User? User { get; set; }
 
-        public ICollection<Products.ProductStock>? Products { get; set; }
+        public ICollection<Products.Product>? Products { get; set; }
 
-        public Menu.MenuItem? MenuItem { get; set; }
+        public ICollection<MenuItem>? MenuItems { get; set; }
 
         public ICollection<Warehouse>? WareHouse { get; set; }
 
@@ -26,7 +29,7 @@ namespace Happiness.Models.Restaurant
 
         public ICollection<Purchases.Purchase>? Purchases { get; set; }
 
-        public Cart? Cart { get; set; }
+        public ICollection<Cart>? Carts { get; set; }
 
         public ICollection<Orders.Order>? Orders { get; set; }
     }

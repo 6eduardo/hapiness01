@@ -6,7 +6,7 @@ namespace Happiness.Models.Orders
     public class OrderItem
     {
         public int OrderId { get; set; }
-        public Order Order { get; set; }
+        public Order? Order { get; set; }
 
         public int MenuItemId { get; set; }
         public Menu.MenuItem? MenuItem { get; set; }

@@ -11,9 +11,10 @@ namespace Happiness.Models.Menu
         public MenuCategory Category { get; set; }
         public decimal SalePrice { get; set; }
         public string Description { get; set; } = string.Empty;
+        public string ImgUrl { get; set; } = string.Empty;
 
         //Relationship
-        public int ResatuirantID { get; set; }
+        public int RestaurantId { get; set; }
         public Restaurant.Restaurant? Restaurant {get; set; }
     }
 }

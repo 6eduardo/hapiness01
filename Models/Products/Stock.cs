@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Microsoft.EntityFrameworkCore.Diagnostics.Internal;
+using System.ComponentModel.DataAnnotations;
 
 namespace Happiness.Models.Products
 {
@@ -6,9 +7,12 @@ namespace Happiness.Models.Products
     {
         [Key]
         public int StockId { get; set; }
+        public int QttActual {  get; set; }
+        public DateTime DataExpiration {  get; set; }
 
-        public int ProductId { get; set; }
-        public ProductStock? Product { get; set; }
+        //Relationship
+        public int ProductStockId { get; set; }
+        public Product? Product { get; set; }
 
         public int WarehouseId { get; set; }
         public Restaurant.Warehouse? Warehouse { get; set; }

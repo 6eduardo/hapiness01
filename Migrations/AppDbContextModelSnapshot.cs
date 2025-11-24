@@ -22,7 +22,70 @@ namespace Happiness.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("Happiness.Models.Cart", b =>
+            modelBuilder.Entity("Happiness.Models.Menu.MenuItem", b =>
+                {
+                    b.Property<int>("MenuItemId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("MenuItemId"));
+
+                    b.Property<int>("Category")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ImgUrl")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("RestaurantId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("SalePrice")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("MenuItemId");
+
+                    b.HasIndex("RestaurantId");
+
+                    b.ToTable("MenuItems");
+                });
+
+            modelBuilder.Entity("Happiness.Models.Menu.RecipeItem", b =>
+                {
+                    b.Property<int>("RecipeItemID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("RecipeItemID"));
+
+                    b.Property<int>("MenuItemId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("QuantityUsed")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("RecipeItemID");
+
+                    b.HasIndex("MenuItemId");
+
+                    b.HasIndex("ProductId")
+                        .IsUnique();
+
+                    b.ToTable("RecipeItems");
+                });
+
+            modelBuilder.Entity("Happiness.Models.Orders.Cart", b =>
                 {
                     b.Property<int>("CartId")
                         .ValueGeneratedOnAdd()
@@ -30,148 +93,31 @@ namespace Happiness.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("CartId"));
 
-                    b.Property<DateTime>("CreatedDate")
-                        .HasColumnType("datetime2");
-
-                    b.Property<int>("ItemCartId")
+                    b.Property<int>("CustomerId")
                         .HasColumnType("int");
+
+                    b.Property<int>("RestaurantId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("UserId")
                         .HasColumnType("int");
 
                     b.HasKey("CartId");
 
+                    b.HasIndex("CustomerId");
+
+                    b.HasIndex("RestaurantId");
+
                     b.HasIndex("UserId");
 
                     b.ToTable("Carts");
                 });
 
-            modelBuilder.Entity("Happiness.Models.Category", b =>
-                {
-                    b.Property<int>("CategoryId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("CategoryId"));
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.HasKey("CategoryId");
-
-                    b.ToTable("Categories");
-                });
-
-            modelBuilder.Entity("Happiness.Models.Delivery", b =>
-                {
-                    b.Property<int>("DeliveryId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("DeliveryId"));
-
-                    b.Property<string>("CurrentLocation")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<DateOnly>("Date")
-                        .HasColumnType("date");
-
-                    b.Property<TimeOnly>("EndTime")
-                        .HasColumnType("time");
-
-                    b.Property<int>("OrderId")
-                        .HasColumnType("int");
-
-                    b.Property<TimeOnly>("StartTime")
-                        .HasColumnType("time");
-
-                    b.Property<int>("Status")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("UserId")
-                        .HasColumnType("int");
-
-                    b.HasKey("DeliveryId");
-
-                    b.HasIndex("OrderId")
-                        .IsUnique();
-
-                    b.HasIndex("UserId");
-
-                    b.ToTable("Deliveries");
-                });
-
-            modelBuilder.Entity("Happiness.Models.ItemCart", b =>
-                {
-                    b.Property<int>("ItemCartId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ItemCartId"));
-
-                    b.Property<int?>("CartId")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("OrderId")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("ProductId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("Qtt")
-                        .HasColumnType("int");
-
-                    b.Property<double>("UnitPrice")
-                        .HasColumnType("float");
-
-                    b.Property<int?>("UserId")
-                        .HasColumnType("int");
-
-                    b.HasKey("ItemCartId");
-
-                    b.HasIndex("CartId");
-
-                    b.HasIndex("OrderId");
-
-                    b.HasIndex("ProductId");
-
-                    b.HasIndex("UserId");
-
-                    b.ToTable("CartItems");
-                });
-
-            modelBuilder.Entity("Happiness.Models.ItemOrder", b =>
-                {
-                    b.Property<int>("ItemOrderId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ItemOrderId"));
-
-                    b.Property<int?>("OrderId")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("ProductId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("Qtt")
-                        .HasColumnType("int");
-
-                    b.Property<double>("UnitPrice")
-                        .HasColumnType("float");
-
-                    b.HasKey("ItemOrderId");
-
-                    b.HasIndex("OrderId");
-
-                    b.HasIndex("ProductId");
-
-                    b.ToTable("ItemsOrder");
-                });
-
-            modelBuilder.Entity("Happiness.Models.Order", b =>
+            modelBuilder.Entity("Happiness.Models.Orders.Order", b =>
                 {
                     b.Property<int>("OrderId")
                         .ValueGeneratedOnAdd()
@@ -179,36 +125,57 @@ namespace Happiness.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("OrderId"));
 
-                    b.Property<string>("AddressDelivery")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int>("CustOmerId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("DeliveryManId")
+                        .HasColumnType("int");
 
                     b.Property<DateTime>("OrderDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<int>("PaymentId")
+                    b.Property<int>("RestaurantId")
                         .HasColumnType("int");
 
                     b.Property<int>("Status")
                         .HasColumnType("int");
 
-                    b.Property<int>("Total")
-                        .HasColumnType("int");
-
-                    b.Property<int>("UserId")
-                        .HasColumnType("int");
+                    b.Property<decimal>("TotalValue")
+                        .HasColumnType("decimal(18,2)");
 
                     b.HasKey("OrderId");
 
-                    b.HasIndex("PaymentId")
-                        .IsUnique();
+                    b.HasIndex("CustOmerId");
 
-                    b.HasIndex("UserId");
+                    b.HasIndex("DeliveryManId");
+
+                    b.HasIndex("RestaurantId");
 
                     b.ToTable("Orders");
                 });
 
-            modelBuilder.Entity("Happiness.Models.Payment", b =>
+            modelBuilder.Entity("Happiness.Models.Orders.OrderItem", b =>
+                {
+                    b.Property<int>("OrderId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("MenuItemId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("UnitPrice")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("OrderId", "MenuItemId");
+
+                    b.HasIndex("MenuItemId");
+
+                    b.ToTable("OrderItems");
+                });
+
+            modelBuilder.Entity("Happiness.Models.Orders.Payment", b =>
                 {
                     b.Property<int>("PaymentId")
                         .ValueGeneratedOnAdd()
@@ -216,21 +183,27 @@ namespace Happiness.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("PaymentId"));
 
-                    b.Property<bool>("IsApproved")
-                        .HasColumnType("bit");
-
-                    b.Property<int>("PaymentMethod")
+                    b.Property<int>("Method")
                         .HasColumnType("int");
 
-                    b.Property<double>("Value")
-                        .HasColumnType("float");
+                    b.Property<int>("OrderId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("Status")
+                        .HasColumnType("bit");
+
+                    b.Property<decimal>("Value")
+                        .HasColumnType("decimal(18,2)");
 
                     b.HasKey("PaymentId");
+
+                    b.HasIndex("OrderId")
+                        .IsUnique();
 
                     b.ToTable("Payments");
                 });
 
-            modelBuilder.Entity("Happiness.Models.Product", b =>
+            modelBuilder.Entity("Happiness.Models.Products.Product", b =>
                 {
                     b.Property<int>("ProductId")
                         .ValueGeneratedOnAdd()
@@ -238,13 +211,135 @@ namespace Happiness.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ProductId"));
 
-                    b.Property<int>("CategoryId")
+                    b.Property<int>("Category")
                         .HasColumnType("int");
 
-                    b.Property<int>("CurrentStock")
+                    b.Property<decimal>("CostPrice")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("RestaurantId")
                         .HasColumnType("int");
 
-                    b.Property<string>("Description")
+                    b.Property<bool>("Status")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("Type")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Unit")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("ProductId");
+
+                    b.HasIndex("RestaurantId");
+
+                    b.ToTable("Products");
+                });
+
+            modelBuilder.Entity("Happiness.Models.Products.Stock", b =>
+                {
+                    b.Property<int>("StockId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("StockId"));
+
+                    b.Property<decimal>("CurrentQuantity")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime>("DataExpiration")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("ProductId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ProductStockId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("QttActual")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("WarehouseId")
+                        .HasColumnType("int");
+
+                    b.HasKey("StockId");
+
+                    b.HasIndex("ProductId");
+
+                    b.HasIndex("WarehouseId");
+
+                    b.ToTable("Stocks");
+                });
+
+            modelBuilder.Entity("Happiness.Models.Purchases.Purchase", b =>
+                {
+                    b.Property<int>("PurchaseId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("PurchaseId"));
+
+                    b.Property<DateTime>("PurchaseDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("RestaurantId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SupplierId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("Total")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("PurchaseId");
+
+                    b.HasIndex("RestaurantId");
+
+                    b.HasIndex("SupplierId");
+
+                    b.ToTable("Purchases");
+                });
+
+            modelBuilder.Entity("Happiness.Models.Purchases.PurchaseItem", b =>
+                {
+                    b.Property<int>("PurchaseId")
+                        .HasColumnType("int")
+                        .HasColumnOrder(0);
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("int")
+                        .HasColumnOrder(1);
+
+                    b.Property<decimal>("Quantity")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("UnitPrice")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("PurchaseId", "ProductId");
+
+                    b.HasIndex("ProductId");
+
+                    b.ToTable("PurchaseItems");
+                });
+
+            modelBuilder.Entity("Happiness.Models.Purchases.Supplier", b =>
+                {
+                    b.Property<int>("SupplierId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("SupplierId"));
+
+                    b.Property<string>("Email")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
@@ -252,47 +347,175 @@ namespace Happiness.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<decimal>("Price")
-                        .HasColumnType("decimal(18,2)");
+                    b.Property<string>("Phone")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("StockLogId")
+                    b.Property<int>("RestaurantId")
                         .HasColumnType("int");
 
-                    b.HasKey("ProductId");
+                    b.HasKey("SupplierId");
 
-                    b.HasIndex("CategoryId");
+                    b.HasIndex("RestaurantId");
 
-                    b.ToTable("Products");
+                    b.ToTable("Suppliers");
                 });
 
-            modelBuilder.Entity("Happiness.Models.StockLog", b =>
+            modelBuilder.Entity("Happiness.Models.Restaurant.Restaurant", b =>
                 {
-                    b.Property<int>("StockLogId")
+                    b.Property<int>("RestaurantId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("StockLogId"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("RestaurantId"));
 
-                    b.Property<DateTime>("Date")
-                        .HasColumnType("datetime2");
+                    b.Property<string>("Address")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("Method")
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("LogoUrl")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Phone")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("Status")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("UserID")
                         .HasColumnType("int");
 
-                    b.Property<int?>("ProductId")
-                        .HasColumnType("int");
+                    b.HasKey("RestaurantId");
 
-                    b.Property<int>("QttChanged")
-                        .HasColumnType("int");
+                    b.HasIndex("UserID")
+                        .IsUnique();
 
-                    b.HasKey("StockLogId");
-
-                    b.HasIndex("ProductId");
-
-                    b.ToTable("StockLogs");
+                    b.ToTable("Restaurants");
                 });
 
-            modelBuilder.Entity("Happiness.Models.User", b =>
+            modelBuilder.Entity("Happiness.Models.Restaurant.Warehouse", b =>
+                {
+                    b.Property<int>("WarehouseId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("WarehouseId"));
+
+                    b.Property<string>("Location")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("RestaurantId")
+                        .HasColumnType("int");
+
+                    b.HasKey("WarehouseId");
+
+                    b.HasIndex("RestaurantId");
+
+                    b.ToTable("Warehouses");
+                });
+
+            modelBuilder.Entity("Happiness.Models.Users.Admin", b =>
+                {
+                    b.Property<int>("AdminId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("AdminId"));
+
+                    b.Property<string>("Cargo")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("DataCriacao")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("AdminId");
+
+                    b.HasIndex("UserId")
+                        .IsUnique();
+
+                    b.ToTable("Admins");
+                });
+
+            modelBuilder.Entity("Happiness.Models.Users.Customer", b =>
+                {
+                    b.Property<int>("CustomerId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("CustomerId"));
+
+                    b.Property<string>("Address")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("GeoLocation")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("CustomerId");
+
+                    b.HasIndex("UserId")
+                        .IsUnique();
+
+                    b.ToTable("Customers");
+                });
+
+            modelBuilder.Entity("Happiness.Models.Users.DeliveryMan", b =>
+                {
+                    b.Property<int>("DeliveryManId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("DeliveryManId"));
+
+                    b.Property<bool>("AvailabilityStatus")
+                        .HasColumnType("bit");
+
+                    b.Property<decimal>("Commission")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("Documents")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Vehicle")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("DeliveryManId");
+
+                    b.HasIndex("UserId")
+                        .IsUnique();
+
+                    b.ToTable("DeliveryMans");
+                });
+
+            modelBuilder.Entity("Happiness.Models.Users.User", b =>
                 {
                     b.Property<int>("UserId")
                         .ValueGeneratedOnAdd()
@@ -304,18 +527,19 @@ namespace Happiness.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<bool>("IsOn")
-                        .HasColumnType("bit");
-
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("Password")
+                    b.Property<string>("PasswordHash")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("Type")
+                    b.Property<string>("Phone")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("UserType")
                         .HasColumnType("int");
 
                     b.HasKey("UserId");
@@ -323,151 +547,316 @@ namespace Happiness.Migrations
                     b.ToTable("Users");
                 });
 
-            modelBuilder.Entity("Happiness.Models.Cart", b =>
+            modelBuilder.Entity("Happiness.Models.Menu.MenuItem", b =>
                 {
-                    b.HasOne("Happiness.Models.User", "User")
-                        .WithMany("GetCarts")
+                    b.HasOne("Happiness.Models.Restaurant.Restaurant", "Restaurant")
+                        .WithMany("MenuItems")
+                        .HasForeignKey("RestaurantId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Restaurant");
+                });
+
+            modelBuilder.Entity("Happiness.Models.Menu.RecipeItem", b =>
+                {
+                    b.HasOne("Happiness.Models.Menu.MenuItem", "MenuItem")
+                        .WithMany()
+                        .HasForeignKey("MenuItemId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Happiness.Models.Products.Product", "Product")
+                        .WithOne("RecipeItem")
+                        .HasForeignKey("Happiness.Models.Menu.RecipeItem", "ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("MenuItem");
+
+                    b.Navigation("Product");
+                });
+
+            modelBuilder.Entity("Happiness.Models.Orders.Cart", b =>
+                {
+                    b.HasOne("Happiness.Models.Users.Customer", "Customer")
+                        .WithMany("Carts")
+                        .HasForeignKey("CustomerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Happiness.Models.Restaurant.Restaurant", "Restaurant")
+                        .WithMany("Carts")
+                        .HasForeignKey("RestaurantId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Happiness.Models.Users.User", "User")
+                        .WithMany()
                         .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Customer");
+
+                    b.Navigation("Restaurant");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Happiness.Models.Orders.Order", b =>
+                {
+                    b.HasOne("Happiness.Models.Users.Customer", "Customer")
+                        .WithMany("Orders")
+                        .HasForeignKey("CustOmerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Happiness.Models.Users.DeliveryMan", "DeliveryMan")
+                        .WithMany("Orders")
+                        .HasForeignKey("DeliveryManId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Happiness.Models.Restaurant.Restaurant", "Restaurant")
+                        .WithMany("Orders")
+                        .HasForeignKey("RestaurantId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Customer");
+
+                    b.Navigation("DeliveryMan");
+
+                    b.Navigation("Restaurant");
+                });
+
+            modelBuilder.Entity("Happiness.Models.Orders.OrderItem", b =>
+                {
+                    b.HasOne("Happiness.Models.Menu.MenuItem", "MenuItem")
+                        .WithMany()
+                        .HasForeignKey("MenuItemId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Happiness.Models.Orders.Order", "Order")
+                        .WithMany("OrderItems")
+                        .HasForeignKey("OrderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("MenuItem");
+
+                    b.Navigation("Order");
+                });
+
+            modelBuilder.Entity("Happiness.Models.Orders.Payment", b =>
+                {
+                    b.HasOne("Happiness.Models.Orders.Order", "Order")
+                        .WithOne("Payment")
+                        .HasForeignKey("Happiness.Models.Orders.Payment", "OrderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Order");
+                });
+
+            modelBuilder.Entity("Happiness.Models.Products.Product", b =>
+                {
+                    b.HasOne("Happiness.Models.Restaurant.Restaurant", "Restaurant")
+                        .WithMany("Products")
+                        .HasForeignKey("RestaurantId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Restaurant");
+                });
+
+            modelBuilder.Entity("Happiness.Models.Products.Stock", b =>
+                {
+                    b.HasOne("Happiness.Models.Products.Product", "Product")
+                        .WithMany("Stock")
+                        .HasForeignKey("ProductId");
+
+                    b.HasOne("Happiness.Models.Restaurant.Warehouse", "Warehouse")
+                        .WithMany()
+                        .HasForeignKey("WarehouseId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Product");
+
+                    b.Navigation("Warehouse");
+                });
+
+            modelBuilder.Entity("Happiness.Models.Purchases.Purchase", b =>
+                {
+                    b.HasOne("Happiness.Models.Restaurant.Restaurant", "Restaurant")
+                        .WithMany("Purchases")
+                        .HasForeignKey("RestaurantId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Happiness.Models.Purchases.Supplier", "Supplier")
+                        .WithMany("Purchases")
+                        .HasForeignKey("SupplierId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Restaurant");
+
+                    b.Navigation("Supplier");
+                });
+
+            modelBuilder.Entity("Happiness.Models.Purchases.PurchaseItem", b =>
+                {
+                    b.HasOne("Happiness.Models.Products.Product", "Product")
+                        .WithMany("Purchases")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Happiness.Models.Purchases.Purchase", "Purchase")
+                        .WithMany("Purchases")
+                        .HasForeignKey("PurchaseId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Product");
+
+                    b.Navigation("Purchase");
+                });
+
+            modelBuilder.Entity("Happiness.Models.Purchases.Supplier", b =>
+                {
+                    b.HasOne("Happiness.Models.Restaurant.Restaurant", "Restaurant")
+                        .WithMany("Suppliers")
+                        .HasForeignKey("RestaurantId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Restaurant");
+                });
+
+            modelBuilder.Entity("Happiness.Models.Restaurant.Restaurant", b =>
+                {
+                    b.HasOne("Happiness.Models.Users.User", "User")
+                        .WithOne("Restaurant")
+                        .HasForeignKey("Happiness.Models.Restaurant.Restaurant", "UserID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("Happiness.Models.Delivery", b =>
+            modelBuilder.Entity("Happiness.Models.Restaurant.Warehouse", b =>
                 {
-                    b.HasOne("Happiness.Models.Order", "Order")
-                        .WithOne("Delivery")
-                        .HasForeignKey("Happiness.Models.Delivery", "OrderId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                    b.HasOne("Happiness.Models.Restaurant.Restaurant", "Restaurant")
+                        .WithMany("WareHouse")
+                        .HasForeignKey("RestaurantId")
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Happiness.Models.User", "User")
-                        .WithMany("GetDelivery")
-                        .HasForeignKey("UserId");
+                    b.Navigation("Restaurant");
+                });
 
-                    b.Navigation("Order");
+            modelBuilder.Entity("Happiness.Models.Users.Admin", b =>
+                {
+                    b.HasOne("Happiness.Models.Users.User", "User")
+                        .WithOne("Admin")
+                        .HasForeignKey("Happiness.Models.Users.Admin", "UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("Happiness.Models.ItemCart", b =>
+            modelBuilder.Entity("Happiness.Models.Users.Customer", b =>
                 {
-                    b.HasOne("Happiness.Models.Cart", "Cart")
-                        .WithMany("GetItemCart")
-                        .HasForeignKey("CartId");
-
-                    b.HasOne("Happiness.Models.Order", "Order")
-                        .WithMany()
-                        .HasForeignKey("OrderId");
-
-                    b.HasOne("Happiness.Models.Product", "Product")
-                        .WithMany("ItemCarts")
-                        .HasForeignKey("ProductId");
-
-                    b.HasOne("Happiness.Models.User", null)
-                        .WithMany("GetItemCart")
-                        .HasForeignKey("UserId");
-
-                    b.Navigation("Cart");
-
-                    b.Navigation("Order");
-
-                    b.Navigation("Product");
-                });
-
-            modelBuilder.Entity("Happiness.Models.ItemOrder", b =>
-                {
-                    b.HasOne("Happiness.Models.Order", "Order")
-                        .WithMany("GetItemOrder")
-                        .HasForeignKey("OrderId");
-
-                    b.HasOne("Happiness.Models.Product", "Product")
-                        .WithMany()
-                        .HasForeignKey("ProductId");
-
-                    b.Navigation("Order");
-
-                    b.Navigation("Product");
-                });
-
-            modelBuilder.Entity("Happiness.Models.Order", b =>
-                {
-                    b.HasOne("Happiness.Models.Payment", "Payment")
-                        .WithOne("Order")
-                        .HasForeignKey("Happiness.Models.Order", "PaymentId")
+                    b.HasOne("Happiness.Models.Users.User", "User")
+                        .WithOne("Customers")
+                        .HasForeignKey("Happiness.Models.Users.Customer", "UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Happiness.Models.User", "User")
-                        .WithMany("GetOrder")
-                        .HasForeignKey("UserId")
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Happiness.Models.Users.DeliveryMan", b =>
+                {
+                    b.HasOne("Happiness.Models.Users.User", "User")
+                        .WithOne("DeliveryMan")
+                        .HasForeignKey("Happiness.Models.Users.DeliveryMan", "UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Happiness.Models.Orders.Order", b =>
+                {
+                    b.Navigation("OrderItems");
 
                     b.Navigation("Payment");
-
-                    b.Navigation("User");
                 });
 
-            modelBuilder.Entity("Happiness.Models.Product", b =>
+            modelBuilder.Entity("Happiness.Models.Products.Product", b =>
                 {
-                    b.HasOne("Happiness.Models.Category", "Category")
-                        .WithMany("GetProducts")
-                        .HasForeignKey("CategoryId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                    b.Navigation("Purchases");
 
-                    b.Navigation("Category");
+                    b.Navigation("RecipeItem");
+
+                    b.Navigation("Stock");
                 });
 
-            modelBuilder.Entity("Happiness.Models.StockLog", b =>
+            modelBuilder.Entity("Happiness.Models.Purchases.Purchase", b =>
                 {
-                    b.HasOne("Happiness.Models.Product", "Product")
-                        .WithMany("StockLogs")
-                        .HasForeignKey("ProductId");
-
-                    b.Navigation("Product");
+                    b.Navigation("Purchases");
                 });
 
-            modelBuilder.Entity("Happiness.Models.Cart", b =>
+            modelBuilder.Entity("Happiness.Models.Purchases.Supplier", b =>
                 {
-                    b.Navigation("GetItemCart");
+                    b.Navigation("Purchases");
                 });
 
-            modelBuilder.Entity("Happiness.Models.Category", b =>
+            modelBuilder.Entity("Happiness.Models.Restaurant.Restaurant", b =>
                 {
-                    b.Navigation("GetProducts");
+                    b.Navigation("Carts");
+
+                    b.Navigation("MenuItems");
+
+                    b.Navigation("Orders");
+
+                    b.Navigation("Products");
+
+                    b.Navigation("Purchases");
+
+                    b.Navigation("Suppliers");
+
+                    b.Navigation("WareHouse");
                 });
 
-            modelBuilder.Entity("Happiness.Models.Order", b =>
+            modelBuilder.Entity("Happiness.Models.Users.Customer", b =>
                 {
-                    b.Navigation("Delivery");
+                    b.Navigation("Carts");
 
-                    b.Navigation("GetItemOrder");
+                    b.Navigation("Orders");
                 });
 
-            modelBuilder.Entity("Happiness.Models.Payment", b =>
+            modelBuilder.Entity("Happiness.Models.Users.DeliveryMan", b =>
                 {
-                    b.Navigation("Order");
+                    b.Navigation("Orders");
                 });
 
-            modelBuilder.Entity("Happiness.Models.Product", b =>
+            modelBuilder.Entity("Happiness.Models.Users.User", b =>
                 {
-                    b.Navigation("ItemCarts");
+                    b.Navigation("Admin");
 
-                    b.Navigation("StockLogs");
-                });
+                    b.Navigation("Customers");
 
-            modelBuilder.Entity("Happiness.Models.User", b =>
-                {
-                    b.Navigation("GetCarts");
+                    b.Navigation("DeliveryMan");
 
-                    b.Navigation("GetDelivery");
-
-                    b.Navigation("GetItemCart");
-
-                    b.Navigation("GetOrder");
+                    b.Navigation("Restaurant");
                 });
 #pragma warning restore 612, 618
         }
