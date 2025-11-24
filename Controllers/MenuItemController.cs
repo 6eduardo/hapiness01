@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Happiness.Controllers
 {
-    public class CategoryController(AppDbContext? context) : Controller
+    public class MenuItemController(AppDbContext? context) : Controller
     {
         private readonly AppDbContext? _context = context;
 

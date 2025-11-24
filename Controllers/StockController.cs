@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Happiness.Controllers
 {
-    public class StockLogController(AppDbContext? context) : Controller
+    public class StockController(AppDbContext? context) : Controller
     {
        private readonly AppDbContext? _context = context;
 
