@@ -8,6 +8,8 @@ namespace Happiness.Controllers
     {
         public IActionResult Index()
         {
+            ViewBag.Mensagem = "Bem-vindo ao meu site!";
+
             return View();
         }
 

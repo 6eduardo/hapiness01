@@ -7,8 +7,10 @@ namespace Happiness.Controllers
     {
         private readonly AppDbContext? _context = context;
 
+       
         public IActionResult Index()
         {
+            
             return View();
         }
     }
