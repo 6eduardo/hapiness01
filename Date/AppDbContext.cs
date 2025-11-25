@@ -1,5 +1,4 @@
-﻿using Happiness.Models;
-using Happiness.Models.Menu;
+﻿using Happiness.Models.Menu;
 using Happiness.Models.Orders;
 using Happiness.Models.Products;
 using Happiness.Models.Purchases;
