@@ -8,9 +8,6 @@ namespace Happiness.Models.Restaurant
     {
         [Key]
         public int RestaurantId { get; set; }
-        public string Name { get; set; } = string.Empty;
-        public string Email { get; set; } = string.Empty;
-        public string Phone { get; set; } = string.Empty;
         public string Address { get; set; } = string.Empty;
         public string LogoUrl { get; set; } = string.Empty;
         public bool Status { get; set; }
