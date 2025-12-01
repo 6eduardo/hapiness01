@@ -9,9 +9,19 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"))
 );
+//Variavel de Sessao
+builder.Services.AddDistributedMemoryCache();
+builder.Services.AddSession(optional =>
+{
+    optional.IdleTimeout = TimeSpan.FromMinutes(30);
+    optional.Cookie.HttpOnly = true;
+    optional.Cookie.IsEssential = true;
+});
 
-//https://www.figma.com/make/rLriLI0X10TAmWj5K9HPlh/Restaurant-App?node-id=0-4&t=0P3W7X7wdmouVEWT-0
+
 var app = builder.Build();
+
+app.UseSession();
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())

@@ -1,17 +1,171 @@
 ﻿@{
     
 }
+@section Scripts {
 
-<div class="banner-container">
+    <script>
+        //Botoes
+        const btnEntregador = document.getElementById("btnradio1");
+        const btnLoja = document.getElementById("btnradio2");
+
+        btnEntregador.addEventListener("click", function () {
+            window.location.href = '@Url.Action("RegisterDriver", "Account")';
+        });
+
+        btnLoja.addEventListener("click", function () {
+            window.location.href = '@Url.Action("RegisterRestaurant", "Account")';
+        });
+
+        //Requisicao com ajax
+        $(document).ready(function () {
+            $('#loginform').submit(function (e) {
+                e.preventDefault();
+
+                var form = $(this);
+
+                $.ajax({
+                    url: form.attr('action'),
+                    type: form.attr('method'),
+                    data: form.serialize(),
+                    success: function (response) {
+                        if (response.redirectUrl) {
+                            window.location.href = response.redirectUrl;
+                        } else if (response.error) {
+                            alert(response.error);
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+
+}
+
+<header>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid">
+            <!-- LOGO -->
+            <a class="navbar-brand" href="#"> <strong>Hapiness</strong></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <!-- MENU -->
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Lojas Parceiras</a>
+                    </li>
+                </ul>
+                <!-- BOTÃO LOGIN -->
+                <button type="button" class="btn btn-outline-danger btn-custom-text" data-bs-toggle="modal" data-bs-target="#loginModal">
+                    Login
+                </button>
+            </div>
+
+        </div>
+    </nav>
+
+    <a href="#" class="cart-fixed">
+        <i class="bi bi-cart"></i>
+    </a>
+</header>
+
+<div class="banner-container mb-2">
     <img src="~/image/banner.jpg" alt="Banner Principal" class="banner-image"/>
     <div class="banner-text">
         <h1>Bem-vindo a Hapiness</h1>
-        <p> Faca os seus pedidos de forma rapida e eficiente</p>
+        <p> Faça os seus pedidos de forma rapida e eficiente</p>
         
         <form class="d-flex" role="search">
-            <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" />
-            <button class="btn btn-outline-success" type="submit">Search</button>
+            <input class="form-control me-2" type="search" placeholder="Pesquisar" aria-label="Search" />
+            <button class="btn btn-pesquisar" type="submit">Pesquisar</button>
         </form>
     </div>
 </div>
+
+<section id="restaurantes" class="container mt-4">
+    <h2> Populares Restaurantes </h2> 
+    <p> Escolha da nossa seleção de restaurantes mais bem avaliados </p>
+    <div class="d-flex justify-content-between flex-wrap">
+        @for (int i = 0; i < 6; i++)
+        {
+            <div class="card mb-4" style="width: 30%;">
+                <img src="~/image/pizarialiopa.jpg" class="card-img-top" alt="...">
+                <div class="card-body">
+                    <h5 class="card-title">Pizaria Liopa</h5>
+                    <p class="card-text">
+                        Encontre pizas de boa qualidade aqui.
+                    </p>
+                    <a href="#" class="btn btn-menu">Ver Menu</a>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+<!-- bOTAO DE entregador / restaurante -->
+<div class="d-flex justify-content-center my-4">
+    <div class="btn-group" role="group" aria-label="Basic radio toggle button group">
+        <input type="radio" class="btn-check" name="btnradio" id="btnradio1" autocomplete="off" checked>
+        <label class="btn btn-outline-primary btn-custom btn-lg" for="btnradio1">Seja um Entregador</label>
+
+        <input type="radio" class="btn-check" name="btnradio" id="btnradio2" autocomplete="off">
+        <label class="btn btn-outline-primary btn-custom btn-lg" for="btnradio2">Cadastre sua Loja</label>
+    </div>
+</div>
+
+<!-- Modal de Login -->
+<div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="loginModalLabel">Login</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+            </div>
+
+            <div class="modal-body">
+                <form id="loginform" method="post" asp-controller="Account" asp-action="Login">
+
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" name="Email" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="senha" class="form-label">Senha</label>
+                        <input type="password" class="form-control" id="senha" name="Password" required>
+                    </div>
+
+                    <!-- Esqueceu a senha -->
+                    <div class="mb-3 text-end">
+                        <a href="/Account/ForgotPassword" class="text-decoration-none">
+                            Esqueceu a senha?
+                        </a>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Entrar</button>
+                </form>
+
+                <!-- Criar conta -->
+                <div class="text-center mt-3">
+                    <p class="mb-1">Ainda não tem conta?</p>
+                    <a href="/Account/RegisterCustomer" class="btn btn-outline-secondary w-100">
+                        Criar conta
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+
+
+
 
